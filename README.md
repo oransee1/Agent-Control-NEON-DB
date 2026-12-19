@@ -152,3 +152,30 @@ pyinstaller ReviewAnalyzer.spec
 - **GUI**: PyQt6 (`QThread` 비동기 처리, `FigureCanvasQTAgg` 임베디드 차트)
 - **Data & Visualization**: Pandas, Seaborn, Matplotlib (한글 폰트 자동 탐지)
 - **Config & Packaging**: `python-dotenv`, PyInstaller
+
+---
+
+## 🧠 Understand-Anything (코드베이스 지식 그래프)
+
+이 저장소는 **[Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)** 을 통해 코드베이스의 파일·클래스·함수·의존성과 아키텍처 레이어를 인터랙티브 지식 그래프(`.ua/knowledge-graph.json`)로 시각화할 수 있도록 구성되어 있습니다.
+
+### 1. 설치 (Windows PowerShell)
+
+```powershell
+# Antigravity / Gemini CLI 등 사용 중인 플랫폼에 맞게 설치
+iwr -useb https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/main/install.ps1 | iex
+```
+
+### 2. 코드베이스 분석 및 대시보드 실행
+
+AI 에이전트 CLI/IDE에서 아래 명령을 순서대로 실행합니다.
+
+```text
+# 1) 코드베이스 분석 및 .ua/knowledge-graph.json 생성 (한국어 출력)
+/understand --language ko
+
+# 2) 인터랙티브 지식 그래프 웹 대시보드 실행
+/understand-dashboard
+```
+
+> **참고**: 저장소에 `.ua/knowledge-graph.json`이 이미 포함되어 있으므로, 별도의 LLM 분석 없이도 대시보드(`GRAPH_DIR=.`)를 통해 바로 아키텍처, 레이어, 가이드 투어를 탐색할 수 있습니다.

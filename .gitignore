@@ -29,3 +29,8 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Understand-Anything intermediate / scratch
+.ua/intermediate/
+.ua/.trash-*/
+.ua/tmp/

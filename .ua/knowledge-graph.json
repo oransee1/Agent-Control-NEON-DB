@@ -1,0 +1,920 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "c5a4aaf0-7537-46ef-a763-10559a69a17b",
+    "status": "complete",
+    "expectedFiles": [
+      ".env.example",
+      "README.md",
+      "ReviewAnalyzer.spec",
+      "docs/문제점 체크리스트.md",
+      "docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "gui.py",
+      "main.py",
+      "requirements.txt"
+    ],
+    "completedFiles": [
+      ".env.example",
+      "README.md",
+      "ReviewAnalyzer.spec",
+      "docs/문제점 체크리스트.md",
+      "docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "gui.py",
+      "main.py",
+      "requirements.txt"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "Agent-Control-NEON-DB",
+    "languages": [
+      "python",
+      "markdown"
+    ],
+    "frameworks": [
+      "PyQt6",
+      "Google GenAI",
+      "Neon PostgreSQL",
+      "Pandas",
+      "Seaborn"
+    ],
+    "description": "Neon PostgreSQL 기반 쇼핑몰 리뷰 데이터를 Gemini Function Calling으로 분석하고 PyQt6 + Seaborn으로 시각화하는 AI 에이전트",
+    "analyzedAt": "2026-12-19T08:31:21.636Z",
+    "gitCommitHash": "7ef3b9bb67e4cff75d6367231b5c4342661bf72c"
+  },
+  "nodes": [
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Neon PostgreSQL 연결 URL(POST_TEAM_URL)과 Gemini API 키 및 폴백 모델 목록 환경변수 템플릿 파일입니다.",
+      "tags": [
+        "config",
+        "env",
+        "neon",
+        "gemini"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Agent-Control-NEON-DB 프로젝트의 개요, 아키텍처, DB 스키마, 설치 및 실행 방법을 안내하는 공식 문서입니다.",
+      "tags": [
+        "docs",
+        "readme",
+        "architecture"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "google-genai, psycopg[binary], pandas, seaborn, matplotlib, python-dotenv, PyQt6 등 Python 의존성 목록입니다.",
+      "tags": [
+        "dependencies",
+        "pip",
+        "requirements"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ReviewAnalyzer.spec",
+      "type": "file",
+      "name": "ReviewAnalyzer.spec",
+      "filePath": "ReviewAnalyzer.spec",
+      "summary": "PyInstaller를 사용하여 gui.py 진입점과 icon.png, .env를 포함한 Windows 실행 파일(ReviewAnalyzer.exe)을 빌드하는 설정 파일입니다.",
+      "tags": [
+        "build",
+        "pyinstaller",
+        "exe"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/문제점 체크리스트.md",
+      "type": "document",
+      "name": "문제점 체크리스트.md",
+      "filePath": "docs/문제점 체크리스트.md",
+      "summary": "쇼핑몰 리뷰 분석 에이전트 개발 과정에서 발견된 문제점과 개선 사항을 정리한 체크리스트 문서입니다.",
+      "tags": [
+        "docs",
+        "checklist",
+        "qa"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "type": "document",
+      "name": "쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "filePath": "docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "summary": "쇼핑몰 LLM 에이전트 구현 및 테스트를 위한 질문 시나리오와 요구사항 메모 파일입니다.",
+      "tags": [
+        "docs",
+        "prompts",
+        "test-cases"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gui.py",
+      "type": "file",
+      "name": "gui.py",
+      "filePath": "gui.py",
+      "summary": "PyQt6 기반 4단 데스크톱 GUI(입력창, 출력창, Seaborn+Pandas 시각화 결과창, 로그창)와 비동기 QThread 워커를 구현한 프론트엔드 모듈입니다.",
+      "tags": [
+        "gui",
+        "pyqt6",
+        "visualization",
+        "frontend"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:gui.py:QueryWorker",
+      "type": "class",
+      "name": "QueryWorker",
+      "filePath": "gui.py",
+      "lineRange": [
+        31,
+        49
+      ],
+      "summary": "백그라운드 QThread에서 backend.send_message와 prepare_review_summary를 실행하고 로그·결과·에러 시그널을 방출하는 워커 클래스입니다.",
+      "tags": [
+        "qthread",
+        "async",
+        "worker"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:gui.py:ReviewAnalyzerWindow",
+      "type": "class",
+      "name": "ReviewAnalyzerWindow",
+      "filePath": "gui.py",
+      "lineRange": [
+        52,
+        401
+      ],
+      "summary": "입력창, 출력창, Seaborn 차트 및 Pandas 테이블 시각화창, 파일 연동 로그창으로 구성된 메인 PyQt6 윈도우 클래스입니다.",
+      "tags": [
+        "pyqt6",
+        "mainwindow",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:gui.py:_get_icon_path",
+      "type": "function",
+      "name": "_get_icon_path",
+      "filePath": "gui.py",
+      "lineRange": [
+        404,
+        410
+      ],
+      "summary": "PyInstaller 번들 환경(_MEIPASS)과 일반 실행 환경을 구분하여 icon.png 경로를 반환합니다.",
+      "tags": [
+        "icon",
+        "path",
+        "pyinstaller"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:gui.py:run_gui",
+      "type": "function",
+      "name": "run_gui",
+      "filePath": "gui.py",
+      "lineRange": [
+        413,
+        422
+      ],
+      "summary": "Windows AppUserModelID를 설정하고 QApplication 및 ReviewAnalyzerWindow를 초기화하여 GUI 이벤트 루프를 시작합니다.",
+      "tags": [
+        "entrypoint",
+        "pyqt6"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "main.py",
+      "summary": "Neon PostgreSQL 조회 도구, Gemini Function Calling 에이전트(모델 폴백·컨텍스트 압축 포함), 리뷰 통계 요약 및 Seaborn 시각화 엔진을 제공하는 핵심 백엔드 모듈입니다.",
+      "tags": [
+        "backend",
+        "gemini",
+        "neon",
+        "postgresql",
+        "seaborn",
+        "pandas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:main.py:connect",
+      "type": "function",
+      "name": "connect",
+      "filePath": "main.py",
+      "lineRange": [
+        61,
+        64
+      ],
+      "summary": "POST_TEAM_URL 환경변수를 사용하여 Neon PostgreSQL 데이터베이스 커넥션(dict_row)을 생성합니다.",
+      "tags": [
+        "db",
+        "psycopg",
+        "neon"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:select_product",
+      "type": "function",
+      "name": "select_product",
+      "filePath": "main.py",
+      "lineRange": [
+        69,
+        79
+      ],
+      "summary": "product_code 테이블에서 상품 목록을 조회하는 LLM 도구 함수로, '남녀 공용' 띄어쓰기 정규화를 수행합니다.",
+      "tags": [
+        "tool",
+        "sql",
+        "product"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:select_review",
+      "type": "function",
+      "name": "select_review",
+      "filePath": "main.py",
+      "lineRange": [
+        82,
+        99
+      ],
+      "summary": "reviews 테이블에서 리뷰 데이터를 조회하는 LLM 도구 함수로, WHERE 절 내 테이블/성별 표기를 안전하게 보정합니다.",
+      "tags": [
+        "tool",
+        "sql",
+        "reviews"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:select_category",
+      "type": "function",
+      "name": "select_category",
+      "filePath": "main.py",
+      "lineRange": [
+        103,
+        112
+      ],
+      "summary": "category 테이블에서 의류 대/중/소분류 카테고리 정보를 조회하는 LLM 도구 함수입니다.",
+      "tags": [
+        "tool",
+        "sql",
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:spec",
+      "type": "function",
+      "name": "spec",
+      "filePath": "main.py",
+      "lineRange": [
+        122,
+        131
+      ],
+      "summary": "Gemini Function Calling에 전달할 FunctionDeclaration 스펙 객체를 생성하는 헬퍼 함수입니다.",
+      "tags": [
+        "gemini",
+        "schema",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:_compact_tool_output",
+      "type": "function",
+      "name": "_compact_tool_output",
+      "filePath": "main.py",
+      "lineRange": [
+        202,
+        251
+      ],
+      "summary": "대용량 DB 조회 결과를 별점·상품·분류별 집계 카운트(rating_counts, product_counts, classfy_counts)로 요약하고 긴 본문을 축약합니다.",
+      "tags": [
+        "compaction",
+        "aggregation",
+        "tokens"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:_format_tool_results",
+      "type": "function",
+      "name": "_format_tool_results",
+      "filePath": "main.py",
+      "lineRange": [
+        254,
+        264
+      ],
+      "summary": "도구 실행 결과를 40,000자 한도 내에서 Gemini function_response Part 리스트로 포맷팅합니다.",
+      "tags": [
+        "gemini",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:_trim_messages_for_context",
+      "type": "function",
+      "name": "_trim_messages_for_context",
+      "filePath": "main.py",
+      "lineRange": [
+        267,
+        297
+      ],
+      "summary": "대화 컨텍스트가 한도를 초과하지 않도록 오래된 도구 응답을 축약하고 필요 시 이전 턴을 정리합니다.",
+      "tags": [
+        "context-window",
+        "memory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:send_message",
+      "type": "function",
+      "name": "send_message",
+      "filePath": "main.py",
+      "lineRange": [
+        300,
+        413
+      ],
+      "summary": "사용자 질의를 Gemini API로 전송하고 멀티턴 도구 호출 루프 및 할당량/오류 시 다중 모델 자동 폴백을 수행하는 핵심 에이전트 루프입니다.",
+      "tags": [
+        "agent",
+        "gemini",
+        "fallback",
+        "tool-loop"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:main.py:_setup_kr_font_for_viz",
+      "type": "function",
+      "name": "_setup_kr_font_for_viz",
+      "filePath": "main.py",
+      "lineRange": [
+        416,
+        442
+      ],
+      "summary": "Matplotlib/Seaborn 차트에서 한글이 깨지지 않도록 시스템 한글 폰트(맑은 고딕 등)를 탐지하고 설정합니다.",
+      "tags": [
+        "font",
+        "matplotlib",
+        "korean"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:_extract_total_reviews_from_answer",
+      "type": "function",
+      "name": "_extract_total_reviews_from_answer",
+      "filePath": "main.py",
+      "lineRange": [
+        445,
+        457
+      ],
+      "summary": "LLM 최종 답변 텍스트에서 총 리뷰 건수를 정규표현식으로 추출합니다.",
+      "tags": [
+        "parser",
+        "regex"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:_kw_pattern",
+      "type": "function",
+      "name": "_kw_pattern",
+      "filePath": "main.py",
+      "lineRange": [
+        460,
+        462
+      ],
+      "summary": "가운뎃점(·)을 포함한 리뷰 키워드 매칭용 정규표현식 패턴을 생성합니다.",
+      "tags": [
+        "regex",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:_extract_keyword_counts_from_answer",
+      "type": "function",
+      "name": "_extract_keyword_counts_from_answer",
+      "filePath": "main.py",
+      "lineRange": [
+        465,
+        521
+      ],
+      "summary": "답변 텍스트에서 11개 리뷰 속성 키워드별 언급 횟수와 비율을 추출합니다.",
+      "tags": [
+        "parser",
+        "keywords",
+        "regex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:_extract_rating_counts_from_answer",
+      "type": "function",
+      "name": "_extract_rating_counts_from_answer",
+      "filePath": "main.py",
+      "lineRange": [
+        524,
+        588
+      ],
+      "summary": "답변 텍스트에서 1점~5점 별점별 리뷰 건수와 비율을 추출합니다.",
+      "tags": [
+        "parser",
+        "ratings",
+        "regex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:_extract_product_stats_from_answer",
+      "type": "function",
+      "name": "_extract_product_stats_from_answer",
+      "filePath": "main.py",
+      "lineRange": [
+        591,
+        679
+      ],
+      "summary": "답변 텍스트에서 상품별 리뷰 건수와 평균 별점을 추출하여 상품 메타데이터와 매칭합니다.",
+      "tags": [
+        "parser",
+        "products",
+        "pandas"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:prepare_review_summary",
+      "type": "function",
+      "name": "prepare_review_summary",
+      "filePath": "main.py",
+      "lineRange": [
+        682,
+        830
+      ],
+      "summary": "질문 의도와 DB 조회 결과 및 LLM 답변을 결합하여 Pandas 요약 DataFrame과 시각화용 상위 데이터(키워드/별점/상품별)를 생성합니다.",
+      "tags": [
+        "pandas",
+        "summary",
+        "analytics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:main.py:draw_summary_figure",
+      "type": "function",
+      "name": "draw_summary_figure",
+      "filePath": "main.py",
+      "lineRange": [
+        833,
+        913
+      ],
+      "summary": "전달된 Matplotlib Figure에 키워드별·별점별·상품별 Seaborn 수평 막대 그래프와 수치 라벨을 그립니다.",
+      "tags": [
+        "seaborn",
+        "matplotlib",
+        "chart"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:main.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "main.py",
+      "lineRange": [
+        916,
+        919
+      ],
+      "summary": "gui.run_gui()를 호출하여 애플리케이션을 시작하는 진입점 함수입니다.",
+      "tags": [
+        "entrypoint"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "config:.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:gui.py",
+      "target": "file:main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:gui.py:ReviewAnalyzerWindow",
+      "target": "class:gui.py:QueryWorker",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:gui.py:QueryWorker",
+      "target": "function:main.py:send_message",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:gui.py:QueryWorker",
+      "target": "function:main.py:prepare_review_summary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:gui.py:ReviewAnalyzerWindow",
+      "target": "function:main.py:draw_summary_figure",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:gui.py:ReviewAnalyzerWindow",
+      "target": "function:main.py:_setup_kr_font_for_viz",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:gui.py:run_gui",
+      "target": "class:gui.py:ReviewAnalyzerWindow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:select_product",
+      "target": "function:main.py:connect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:select_review",
+      "target": "function:main.py:connect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:select_category",
+      "target": "function:main.py:connect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:send_message",
+      "target": "function:main.py:_trim_messages_for_context",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:send_message",
+      "target": "function:main.py:_format_tool_results",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:_format_tool_results",
+      "target": "function:main.py:_compact_tool_output",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:main.py:prepare_review_summary",
+      "target": "function:main.py:_extract_keyword_counts_from_answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:main.py:prepare_review_summary",
+      "target": "function:main.py:_extract_rating_counts_from_answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:main.py:prepare_review_summary",
+      "target": "function:main.py:_extract_product_stats_from_answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:main.py:main",
+      "target": "function:gui.py:run_gui",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:ReviewAnalyzer.spec",
+      "target": "file:gui.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:gui.py",
+      "target": "class:gui.py:QueryWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:gui.py",
+      "target": "class:gui.py:ReviewAnalyzerWindow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:gui.py",
+      "target": "function:gui.py:_get_icon_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:gui.py",
+      "target": "function:gui.py:run_gui",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:connect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:select_product",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:select_review",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:select_category",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:spec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_compact_tool_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_format_tool_results",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_trim_messages_for_context",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:send_message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_setup_kr_font_for_viz",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_extract_total_reviews_from_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_kw_pattern",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_extract_keyword_counts_from_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_extract_rating_counts_from_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:_extract_product_stats_from_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:prepare_review_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:draw_summary_figure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:ui",
+      "name": "UI / 프레젠테이션",
+      "description": "PyQt6 4단 데스크톱 GUI 및 비동기 QThread 워커",
+      "nodeIds": [
+        "file:gui.py",
+        "class:gui.py:ReviewAnalyzerWindow",
+        "class:gui.py:QueryWorker",
+        "function:gui.py:_get_icon_path",
+        "function:gui.py:run_gui"
+      ]
+    },
+    {
+      "id": "layer:agent",
+      "name": "AI 에이전트 / 백엔드",
+      "description": "Gemini Function Calling 루프, 모델 폴백, 컨텍스트 압축 및 Neon DB 도구",
+      "nodeIds": [
+        "file:main.py",
+        "function:main.py:connect",
+        "function:main.py:select_product",
+        "function:main.py:select_review",
+        "function:main.py:select_category",
+        "function:main.py:spec",
+        "function:main.py:_compact_tool_output",
+        "function:main.py:_format_tool_results",
+        "function:main.py:_trim_messages_for_context",
+        "function:main.py:send_message",
+        "function:main.py:main"
+      ]
+    },
+    {
+      "id": "layer:analytics",
+      "name": "데이터 요약 / 시각화",
+      "description": "Pandas 요약 DataFrame 생성 및 Seaborn/Matplotlib 한글 차트 렌더링",
+      "nodeIds": [
+        "function:main.py:_setup_kr_font_for_viz",
+        "function:main.py:_extract_total_reviews_from_answer",
+        "function:main.py:_kw_pattern",
+        "function:main.py:_extract_keyword_counts_from_answer",
+        "function:main.py:_extract_rating_counts_from_answer",
+        "function:main.py:_extract_product_stats_from_answer",
+        "function:main.py:prepare_review_summary",
+        "function:main.py:draw_summary_figure"
+      ]
+    },
+    {
+      "id": "layer:config-docs",
+      "name": "설정 / 빌드 / 문서",
+      "description": "환경변수 템플릿, 의존성, PyInstaller 빌드 설정 및 프로젝트 문서",
+      "nodeIds": [
+        "config:.env.example",
+        "file:ReviewAnalyzer.spec",
+        "document:README.md",
+        "document:requirements.txt",
+        "document:docs/문제점 체크리스트.md",
+        "document:docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "애플리케이션 시작점 (gui.py)",
+      "description": "run_gui()가 PyQt6 QApplication과 ReviewAnalyzerWindow를 초기화하여 4단 UI를 띄웁니다.",
+      "nodeIds": [
+        "function:gui.py:run_gui",
+        "class:gui.py:ReviewAnalyzerWindow"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "비동기 질의 처리 (QueryWorker)",
+      "description": "사용자가 질문을 전송하면 QueryWorker가 백그라운드 QThread에서 백엔드를 호출합니다.",
+      "nodeIds": [
+        "class:gui.py:QueryWorker"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Gemini Function Calling 에이전트",
+      "description": "send_message()가 다중 모델 폴백과 컨텍스트 압축을 적용하며 Neon DB 도구를 자율 호출합니다.",
+      "nodeIds": [
+        "function:main.py:send_message",
+        "function:main.py:select_product",
+        "function:main.py:select_review",
+        "function:main.py:select_category"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "데이터 요약 및 Seaborn 시각화",
+      "description": "prepare_review_summary()와 draw_summary_figure()가 Pandas 표와 Seaborn 수평 막대 그래프를 렌더링합니다.",
+      "nodeIds": [
+        "function:main.py:prepare_review_summary",
+        "function:main.py:draw_summary_figure"
+      ]
+    }
+  ]
+}

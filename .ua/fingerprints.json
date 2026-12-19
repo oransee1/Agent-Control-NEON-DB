@@ -1,0 +1,496 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v2",
+  "gitCommitHash": "7ef3b9bb67e4cff75d6367231b5c4342661bf72c",
+  "generatedAt": "2026-12-19T08:31:21.193Z",
+  "files": {
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "7a71938244e3ff0c502b8ee4c141ae7d0f238dd87dac9d4c96160e7e39c6f3de",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8952f2dad0e5370a844f6c96ccb9fc7c8bda57093d3d22871438475f80fd73bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 155,
+      "hasStructuralAnalysis": false
+    },
+    "ReviewAnalyzer.spec": {
+      "filePath": "ReviewAnalyzer.spec",
+      "contentHash": "99729fb72036529ad0339836e41d28657be96b7c548058910e7db324ff09a0c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "docs/문제점 체크리스트.md": {
+      "filePath": "docs/문제점 체크리스트.md",
+      "contentHash": "eec3eea95a95d7dd42ec3988f62434aa2da83cb6b4ca3e919e5cf04e8f572bbd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt": {
+      "filePath": "docs/쇼핑몰 LLM 에이전트 질문_김상훈.txt",
+      "contentHash": "549d3a2a8e945fd0ba937c27b129e2db2ba644a1cae48b5c29407c859fe7ba29",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
+      "hasStructuralAnalysis": false
+    },
+    "gui.py": {
+      "filePath": "gui.py",
+      "contentHash": "8e01122038046656975905b2a5ecec96546d706adbe28cd32cacdf7226573865",
+      "functions": [
+        {
+          "name": "_get_icon_path",
+          "params": [],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "run_gui",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "QueryWorker",
+          "methods": [
+            "__init__",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "ReviewAnalyzerWindow",
+          "methods": [
+            "__init__",
+            "_make_panel",
+            "_init_ui",
+            "_apply_styles",
+            "_set_busy",
+            "_write_log_file",
+            "_append_log",
+            "_on_submit",
+            "_on_result_ready",
+            "_populate_table",
+            "_on_error",
+            "_on_reset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 350
+        }
+      ],
+      "imports": [
+        {
+          "source": "ctypes",
+          "specifiers": [
+            "ctypes"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "traceback",
+          "specifiers": [
+            "traceback"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "matplotlib.backends.backend_qtagg",
+          "specifiers": [
+            "FigureCanvasQTAgg"
+          ]
+        },
+        {
+          "source": "matplotlib.figure",
+          "specifiers": [
+            "Figure"
+          ]
+        },
+        {
+          "source": "PyQt6.QtCore",
+          "specifiers": [
+            "Qt",
+            "QThread",
+            "pyqtSignal"
+          ]
+        },
+        {
+          "source": "PyQt6.QtGui",
+          "specifiers": [
+            "QFont",
+            "QIcon"
+          ]
+        },
+        {
+          "source": "PyQt6.QtWidgets",
+          "specifiers": [
+            "QApplication",
+            "QFrame",
+            "QHBoxLayout",
+            "QHeaderView",
+            "QLabel",
+            "QLineEdit",
+            "QMainWindow",
+            "QPushButton",
+            "QSplitter",
+            "QTableWidget",
+            "QTableWidgetItem",
+            "QTextEdit",
+            "QVBoxLayout",
+            "QWidget"
+          ]
+        },
+        {
+          "source": "main",
+          "specifiers": [
+            "backend"
+          ]
+        }
+      ],
+      "exports": [
+        "QueryWorker",
+        "ReviewAnalyzerWindow",
+        "_get_icon_path",
+        "run_gui"
+      ],
+      "totalLines": 427,
+      "hasStructuralAnalysis": true
+    },
+    "main.py": {
+      "filePath": "main.py",
+      "contentHash": "6ad3819d7f87bfa58b91e50a146be52d1cc6a26cd7baca7223963fc2b7b0077a",
+      "functions": [
+        {
+          "name": "connect",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "select_product",
+          "params": [
+            "where_clause"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "select_review",
+          "params": [
+            "where_clause"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "select_category",
+          "params": [
+            "where_clause"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "spec",
+          "params": [
+            "name",
+            "desc",
+            "required",
+            "**args"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_compact_tool_output",
+          "params": [
+            "out",
+            "max_str_len"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "_format_tool_results",
+          "params": [
+            "tool_calls",
+            "raw_outputs",
+            "max_total_chars"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "_trim_messages_for_context",
+          "params": [
+            "max_chars"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "send_message",
+          "params": [
+            "msg",
+            "on_log"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 114
+        },
+        {
+          "name": "_setup_kr_font_for_viz",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "_extract_total_reviews_from_answer",
+          "params": [
+            "answer"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_kw_pattern",
+          "params": [
+            "kw"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "_extract_keyword_counts_from_answer",
+          "params": [
+            "answer"
+          ],
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "_extract_rating_counts_from_answer",
+          "params": [
+            "answer"
+          ],
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "_extract_product_stats_from_answer",
+          "params": [
+            "answer",
+            "df_prod_key"
+          ],
+          "exported": true,
+          "lineCount": 89
+        },
+        {
+          "name": "prepare_review_summary",
+          "params": [
+            "message",
+            "answer"
+          ],
+          "exported": true,
+          "lineCount": 149
+        },
+        {
+          "name": "draw_summary_figure",
+          "params": [
+            "fig",
+            "top_df",
+            "title_text",
+            "kr_fp"
+          ],
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        },
+        {
+          "source": "google",
+          "specifiers": [
+            "genai"
+          ]
+        },
+        {
+          "source": "google.genai",
+          "specifiers": [
+            "types"
+          ]
+        },
+        {
+          "source": "google.genai.errors",
+          "specifiers": [
+            "APIError"
+          ]
+        },
+        {
+          "source": "psycopg",
+          "specifiers": [
+            "psycopg"
+          ]
+        },
+        {
+          "source": "psycopg.rows",
+          "specifiers": [
+            "dict_row"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "seaborn",
+          "specifiers": [
+            "sns"
+          ]
+        },
+        {
+          "source": "matplotlib.font_manager",
+          "specifiers": [
+            "fm"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        }
+      ],
+      "exports": [
+        "connect",
+        "select_product",
+        "select_review",
+        "select_category",
+        "spec",
+        "_compact_tool_output",
+        "_format_tool_results",
+        "_trim_messages_for_context",
+        "send_message",
+        "_setup_kr_font_for_viz",
+        "_extract_total_reviews_from_answer",
+        "_kw_pattern",
+        "_extract_keyword_counts_from_answer",
+        "_extract_rating_counts_from_answer",
+        "_extract_product_stats_from_answer",
+        "prepare_review_summary",
+        "draw_summary_figure",
+        "main"
+      ],
+      "totalLines": 924,
+      "hasStructuralAnalysis": true
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "2e76487027220eae58b2ce34677d5a62b10c7620febf328eba5f18d95c15bbc0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
