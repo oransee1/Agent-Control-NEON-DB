@@ -1,0 +1,31 @@
+# Environment & Secrets
+.env
+.env.local
+
+# Python Virtual Environment
+.venv/
+venv/
+env/
+
+# Byte-compiled / Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build / Distribution (PyInstaller)
+build/
+dist/
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

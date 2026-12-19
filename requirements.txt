@@ -1,0 +1,7 @@
+google-genai
+psycopg[binary]
+pandas
+seaborn
+matplotlib
+python-dotenv
+PyQt6
