@@ -159,6 +159,23 @@ pyinstaller ReviewAnalyzer.spec
 
 이 저장소는 **[Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)** 을 통해 코드베이스의 파일·클래스·함수·의존성과 아키텍처 레이어를 인터랙티브 지식 그래프(`.ua/knowledge-graph.json`)로 시각화할 수 있도록 구성되어 있습니다.
 
+<div align="center">
+  <img src="docs/understand-anything-dashboard.jpg" alt="Understand-Anything Knowledge Graph Dashboard" width="850" />
+</div>
+
+### 아키텍처 레이어 & Project Tour (4 Steps)
+
+- **레이어 구성 (4 Layers / 30 Nodes / 42 Edges)**
+  - `UI / 프레젠테이션`: PyQt6 4단 데스크톱 GUI 및 비동기 `QThread` 워커 (`gui.py`)
+  - `AI 에이전트 / 백엔드`: Gemini Function Calling 루프, 모델 폴백, 컨텍스트 압축 및 Neon DB 도구 (`main.py`)
+  - `데이터 요약 / 시각화`: Pandas 요약 DataFrame 생성 및 Seaborn/Matplotlib 한글 차트 렌더링 (`main.py`)
+  - `설정 / 빌드 / 문서`: 환경변수 템플릿, 의존성, PyInstaller 빌드 설정 및 프로젝트 문서
+- **Project Tour**:
+  1. `애플리케이션 시작점 (gui.py)`
+  2. `비동기 질의 처리 (QueryWorker)`
+  3. `Gemini Function Calling 에이전트`
+  4. `데이터 요약 및 Seaborn 시각화`
+
 ### 1. 설치 (Windows PowerShell)
 
 ```powershell
